@@ -4,10 +4,20 @@
 
 int main(void)
 {
-    int n;
+    int n, count = 0;
     if (scanf("%d", &n) != 1) return 0;
-
-    /* TODO: 配列を用いてエラトステネスのふるいを実装し、2以上n以下の素数の個数を出力 */
-
+    
+    char flag[MAX_N + 1] = {0};
+    
+    for (int i = 2; i <= n; i++) {
+        if(!flag[i]) {
+            count++;
+            for (int j = i * 2; j <= n; j += i) {
+                flag[j] = 1;
+            }
+        }
+    }
+    
+    printf("%d\n", count);
     return 0;
 }
